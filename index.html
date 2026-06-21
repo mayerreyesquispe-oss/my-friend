@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorpresa  ⭐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+background:linear-gradient(135deg,#050816,#0b1026,#151b3b);
+height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;color:white;
+}
+#bg,#fx{position:fixed;inset:0}
+.card{
+position:relative;z-index:5;
+width:min(92vw,520px);
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.12);
+text-align:center;
+box-shadow:0 0 50px rgba(0,255,255,.15);
+}
+h1{font-size:2rem;margin-bottom:10px}
+p{opacity:.8;margin-bottom:20px}
+button{
+padding:14px 30px;border:none;border-radius:15px;color:white;font-weight:bold;
+background:linear-gradient(45deg,#00d4ff,#7c3aed,#ff2a85,#00d4ff);
+background-size:300% 300%;
+cursor:pointer;
+animation:grad 5s infinite,pulse 2s infinite;
+}
+@keyframes grad{
+0%{background-position:0 50%}
+50%{background-position:100% 50%}
+100%{background-position:0 50%}
+}
+@keyframes pulse{
+50%{transform:scale(1.08)}
+}
+
+.imageWrap{
+height:0;
+opacity:0;
+overflow:hidden;
+transition:all .8s ease;
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.4);
+box-shadow:0 15px 30px rgba(0,0,0,.5);
+}
+
+.active .imageWrap{
+height:450px;
+opacity:1;
+margin-top:25px;
+}
+
+.imageWrap img{
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+display:block;
+}
+
+.active .msg{
+opacity:1;margin-top:20px;
+background:linear-gradient(45deg,#fff,#00d4ff,#ffd700,#fff);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:grad 4s infinite;
+}
+.star{
+position:fixed;
+pointer-events:none;
+font-size:22px;
+z-index:999;
+animation:float 4s linear forwards;
+}
+@keyframes float{
+from{transform:translateY(0) rotate(0);opacity:1}
+to{transform:translateY(-500px) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+
+<div class="card" id="card">
+<h1>Una sorpresa para ti ⭐</h1>
+<p>Presiona el botón y mira la magia del futuro ingeniero de madera.</p>
+
+<button onclick="sorpresa()">APLASTA EL BOTON COMO SI FUERAEL CHAT DE LUCHO</button>
+
+<div class="imageWrap">
+<img src="https://i.postimg.cc/65rLFCS5/mono.jpg" alt="Sorpresa">
+</div>
+
+<div class="msg">✨ JAAJAJJSAJA
+    TE QUIERO AMIGA ✨</div>
+</div>
+
+<script>
+const bg=document.getElementById("bg");
+const bctx=bg.getContext("2d");
+const fx=document.getElementById("fx"); // Se movió arriba para evitar errores de lectura
+
+function resize(){
+bg.width=innerWidth;
+bg.height=innerHeight;
+fx.width=innerWidth;
+fx.height=innerHeight;
+}
+addEventListener("resize",resize);
+resize();
+
+let stars=[];
+for(let i=0;i<250;i++){
+stars.push({
+x:Math.random()*innerWidth,
+y:Math.random()*innerHeight,
+r:Math.random()*2,
+s:Math.random()*0.5+0.1
+});
+}
+
+function drawSpace(){
+bctx.clearRect(0,0,bg.width,bg.height);
+for(let s of stars){
+bctx.beginPath();
+bctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+bctx.fillStyle="white";
+bctx.fill();
+s.y+=s.s;
+if(s.y>innerHeight)s.y=0;
+}
+requestAnimationFrame(drawSpace);
+}
+drawSpace();
+
+const ctx=fx.getContext("2d");
+let particles=[];
+
+class Particle{
+constructor(x,y){
+this.x=x;this.y=y;
+this.vx=(Math.random()-0.5)*10;
+this.vy=(Math.random()-0.5)*10;
+this.life=100;
+this.size=Math.random()*5+2;
+this.color=["#00d4ff","#ffd700","#ffffff","#ff2a85"][Math.floor(Math.random()*4)];
+}
+update(){
+this.x+=this.vx;
+this.y+=this.vy;
+this.life--;
+}
+draw(){
+ctx.globalAlpha=this.life/100;
+ctx.fillStyle=this.color;
+ctx.shadowBlur=20;
+ctx.shadowColor=this.color;
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+ctx.globalAlpha=1;
+}
+}
+
+function animateParticles(){
+ctx.clearRect(0,0,fx.width,fx.height);
+particles.forEach((p,i)=>{
+p.update();p.draw();
+if(p.life<=0)particles.splice(i,1);
+});
+requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+function estrellasFlotantes(){
+for(let i=0;i<50;i++){
+let e=document.createElement("div");
+e.className="star";
+e.innerHTML="⭐";
+e.style.left=Math.random()*innerWidth+"px";
+e.style.top=innerHeight+"px";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4000);
+}
+}
+
+function sorpresa(){
+document.getElementById("card").classList.toggle("active");
+
+estrellasFlotantes();
+
+for(let k=0;k<20;k++){
+let x=Math.random()*innerWidth;
+let y=Math.random()*innerHeight;
+for(let i=0;i<25;i++){
+particles.push(new Particle(x,y));
+}
+}
+}
+</script>
+</body>
+</html>
